@@ -28,7 +28,8 @@ git clone ssh://username@review.gerrithub.io:29418/skyrings/skyring
 
 ######Start Services #
 -- salt-master
------
+
+######Other #
 sudo python setup.py install
 sudo cp -f salt/* /srv/salt/
 create the config directory
