@@ -7,6 +7,7 @@
 - Fedora 22 or equivalent RHEL version
 - golang
 - MongoDB
+- InfluxDB
 - Saltstack
 - hg
 - python, python-devel, python-cpopen, python-paramiko
