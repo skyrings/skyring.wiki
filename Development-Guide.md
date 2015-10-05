@@ -15,11 +15,12 @@
 ######Install Golang #
 ######Install salt master #
 ######Set the environment variables #
+GOPATH
+GOROOT
+
 ######Install influxdb #
 install,create user, create database, grant privilages
 https://influxdb.com/docs/v0.9/introduction/installation.html
-GOPATH
-GOROOT
 
 ######Download the source #
 git clone ssh://username@review.gerrithub.io:29418/skyrings/skyring
