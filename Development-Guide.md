@@ -27,7 +27,7 @@ https://influxdb.com/docs/v0.9/introduction/installation.html
 git clone ssh://username@review.gerrithub.io:29418/skyrings/skyring
 
 ######Start Services #
-salt-master
+-- salt-master
 -----
 sudo python setup.py install
 sudo cp -f salt/* /srv/salt/
