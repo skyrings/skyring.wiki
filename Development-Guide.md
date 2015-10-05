@@ -1,3 +1,7 @@
 #### Development Setup #
 
-Work in progress
+##PREREQUISITES#
+
+- Fedora 22 or equivalent RHEL version
+- MongoDB
+- Saltstack
