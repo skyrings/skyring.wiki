@@ -25,7 +25,10 @@ https://golang.org/doc/code.html#GOPATH
 export GOPATH=$HOME/work  
 
 GOROOT - Set the GOROOT where the go binary distribution is installed. It is usually at /usr/lib/golang with the current version of go. But if you are installing the Go tools to a different location(using a tarball), you must set the GOROOT environment variable to point to the directory in which it was installed.  
-export GOROOT=/usr/lib/golang
+export GOROOT=/usr/lib/golang  
+
+PATH - For convenience, add the workspace's bin subdirectory to your PATH  
+export PATH=$PATH:$GOPATH/bin  
 
 ######Install salt master #
 
