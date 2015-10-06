@@ -12,6 +12,11 @@
 
 #####Setup #
 
+######Disable firewalld and reboot the system #
+systemctl stop firewalld    
+systemctl disable firewalld   
+reboot
+
 ######Install Golang #
 Install the latest version of golang
 yum install golang
@@ -23,7 +28,7 @@ https://golang.org/doc/code.html#GOPATH
 http://www.g33knotes.org/2014/07/60-second-count-down-to-go.html  
 export GOPATH=$HOME/work  
 
-GOROOT - Set the GOROOT where the go binary distribution is installed. It is usually at /usr/lib/golang with the current version of go. But if you are installing the Go tools to a different location(using a tarball), you must set the GOROOT environment variable to point to the directory in which it was installed.  
+GOROOT - Set the GOROOT where the go binary distribution is installed. It is usually at /usr/lib/golang with the current version of go. But if you are installing the Go tools to a different location(using a tarball), you must set the GOROOT environment variable systemctlto point to the directory in which it was installed.  
 export GOROOT=/usr/lib/golang  
 
 PATH - For convenience, add the workspace's bin subdirectory to your PATH  
@@ -86,7 +91,7 @@ Execute the below commands on the 'mongo' shell:
 
 Create Database:  
 use skyring  
-
+systemctl
 Create MongoDB User:  
 db.createUser( { "user" : "admin",
                  "pwd": "admin",
