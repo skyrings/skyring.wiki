@@ -149,7 +149,6 @@ Create logging directory:
 mkdir -p /var/log/skyring   
 chmod 777 /var/log/skyring  
 
-sudo python setup.py install
 ######Starting the server #
 To start the server:  
 PYTHONPATH=~/.local/lib/python2.7/site-packages skyring
