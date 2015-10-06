@@ -19,11 +19,14 @@ Install the latest version of golang
 yum install golang
 
 ######Set the environment variables #
-GOPATH - set the GOPATH to the root of the GO source code directory. For more information checkout the below links:  
+GOPATH - The GOPATH environment variable specifies the location of your workspace. Set the GOPATH to the root of the GO source code directory. For more information checkout the below links:  
 https://github.com/golang/go/wiki/GOPATH  
-https://golang.org/doc/code.html#GOPATH
+https://golang.org/doc/code.html#GOPATH  
+export GOPATH=$HOME/work  
 
-GOROOT
+GOROOT - Set the GOROOT where the go binary distribution is installed. It is usually at /usr/lib/golang with the current version of go. But if you are installing the Go tools to a different location(using a tarball), you must set the GOROOT environment variable to point to the directory in which it was installed.  
+export GOROOT=/usr/lib/golang
+
 ######Install salt master #
 
 
