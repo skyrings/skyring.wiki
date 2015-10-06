@@ -128,11 +128,24 @@ make
 Once the build is done the executable will placed in $GOPATH/bin
 
 ######Configuration Files and  Misc items#
-sudo python setup.py install
-sudo cp -f salt/* /srv/salt/
-create the config directory
-create logs folder
+Copy the salt template files: 
+cd $GOPATH/src/github.com/skyrings/skyring
+cp -f salt/* /srv/salt/
 
+Create the configuration directory and copy the config files:  
+cd $GOPATH/src/github.com/skyrings/skyring/conf/sample/  
+mkdir -p /etc/skyring   
+mkdir -p /etc/skyring/providers.d
+cp authentication.conf.sample /etc/skyring/authentication.conf
+cp authentication.conf.sample /etc/skyring/authentication.conf
+cp providers.d/ceph.conf.sample /etc/skyring/providers.d/ceph.conf
+cp providers.d/gluster.conf.sample /etc/skyring/providers.d/gluster.conf 
+
+Create logging directory:  
+mkdir -p /var/log/skyring   
+chmod 777 /var/log/skyring  
+
+sudo python setup.py install
 ######Starting the server #
 To start the server:  
 PYTHONPATH=~/.local/lib/python2.7/site-packages skyring
