@@ -96,12 +96,19 @@ db.createUser( { "user" : "admin",
 
 
 ######Download the source #
-SkyRing development happens in gerrithub.io. No patches will accepted directly through github. You need to have have an account with  gerrithub.io to login and download the sources. Once you setup the accounts, type the below command to download the source and make sure that you replaced the username with your usernme:  
+SkyRing development happens in gerrithub.io. No patches will accepted directly through github. You need to have have an account with  gerrithub.io to login and download the sources. 
+
+Create the directories to download the source code:  
+
+mkdir -p $GOPATH/src/github.com/skyrings
+cd $GOPATH/src/github.com/skyrings
+
+Type the below command to download the source and make sure that you replaced the username with your usernme:  
 
 SSH:  
 git clone ssh://username@review.gerrithub.io:29418/skyrings/skyring
 
-Http:
+HTTP:  
 git clone https://username@review.gerrithub.io/a/skyrings/skyring
 
 Anonymous HTTP(gerrithub account not required. For trial only. Will not be able to push patches): 
@@ -111,11 +118,21 @@ Alternatively for testing purposes, you can download sources using 'go get' comm
 
 go get github.com/skyrings/skyring
 
-######Start Services #
--- salt-master
+######Building the source #
+Change to source code directory:  
+cd $GOPATH/src/github.com/skyrings/skyring
 
-######Other #
+Build the source:  
+make
+
+Once the build is done the executable will placed in $GOPATH/bin
+
+######Configuration Files and  Misc items#
 sudo python setup.py install
 sudo cp -f salt/* /srv/salt/
 create the config directory
 create logs folder
+
+######Starting the server #
+To start the server:  
+PYTHONPATH=~/.local/lib/python2.7/site-packages skyring
