@@ -75,19 +75,19 @@ Install MongoDB:
 yum install mongodb mongodb-server  
 
 Enable and start MongoDB: 
-systemctl enable mongod
+systemctl enable mongod   
 systemctl start mongod  
 
 Connect to MongoDB:  
-Connect to MongoDB using the mongo command line interface  
+Connect to MongoDB using the mongo command line interface   
 mongo
 
 Execute the below commands on the 'mongo' shell:  
 
-Create Database: 
+Create Database:  
 use skyring  
 
-Create MongoDB User:
+Create MongoDB User:  
 db.createUser( { "user" : "admin",
                  "pwd": "admin",
                  "roles" : ["readWrite", "dbAdmin", "userAdmin"] })
