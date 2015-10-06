@@ -74,7 +74,7 @@ https://influxdb.com/docs/v0.9/introduction/installation.html
 Install MongoDB:    
 yum install mongodb mongodb-server  
 
-Enable and start MongoDB: 
+Enable and start MongoDB:  
 systemctl enable mongod   
 systemctl start mongod  
 
