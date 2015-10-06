@@ -42,15 +42,22 @@ Enable and start the salt-master:
 systemctl enable salt-master  
 systemctl start salt-master
 
-######Install influxdb #
+######Install and configure InfluxDB #
 Install InfluxDB:  
 wget http://influxdb.s3.amazonaws.com/influxdb-0.9.4.2-1.x86_64.rpm   
-yum localinstall influxdb-0.9.4.2-1.x86_64.rpm 
+yum install influxdb-0.9.4.2-1.x86_64.rpm 
 
 Enable and start InfluxDB:  
 systemctl enable influxdb  
 systemctl start influxdb  
 
+Connect to InfluxDB:  
+For convenience, add the InfluxDB installation directory to your PATH  
+export PATH=$PATH:/opt/influxdb  
+Now connect to InfluxDB using the influx command line interface  
+influx
+
+Execute the below commands on the 'influx' shell:  
 Create Database:  
 CREATE DATABASE collectd  
 
@@ -59,24 +66,50 @@ CREATE USER admin WITH PASSWORD 'admin'
 
 Grant the privileges:  
 GRANT ALL
-    ON collectd
+    ON collectdInfluxDB
     TO admin
 
 For more details check out the below link:  
 https://influxdb.com/docs/v0.9/introduction/installation.html
 
-######Install influxdb #
-yum install mongodb
-yum install mongodb-server
-service mongod start
+######Install and configure MongoDB #
+Install MongoDB: 
+yum install mongodb mongodb-server  
+
+Enable and start MongoDB: 
+systemctl enable mongod
+systemctl start mongod  
+
+Connect to MongoDB:  
+Connect to MongoDB using the mongo command line interface  
 mongo
+
+Execute the below commands on the 'mongo' shell:  
+
+Create Database: 
+use skyring  
+
+Create MongoDB User:
 db.createUser( { "user" : "admin",
                  "pwd": "admin",
                  "roles" : ["readWrite", "dbAdmin", "userAdmin"] })
 
 
 ######Download the source #
+SkyRing development happens in gerrithub.io. No patches will accepted directly through github. You need to have have an account with  gerrithub.io to login and download the sources. Once you setup the accounts, type the below command to download the source and make sure that you replaced the username with your usernme:  
+
+SSH:  
 git clone ssh://username@review.gerrithub.io:29418/skyrings/skyring
+
+Http:
+git clone https://username@review.gerrithub.io/a/skyrings/skyring
+
+Anonymous HTTP(gerrithub account not required. For trial only. Will not be able to push patches): 
+git clone https://review.gerrithub.io/skyrings/skyring
+
+Alternatively for testing purposes, you can download sources using 'go get' command. 
+
+go get github.com/skyrings/skyring
 
 ######Start Services #
 -- salt-master
