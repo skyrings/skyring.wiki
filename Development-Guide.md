@@ -1,7 +1,5 @@
 #### Development Setup #
 
---Under Development--
-
 #####PREREQUISITES#
 
 - Fedora 22 or equivalent RHEL version
