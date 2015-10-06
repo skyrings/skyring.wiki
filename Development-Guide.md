@@ -32,15 +32,37 @@ PATH - For convenience, add the workspace's bin subdirectory to your PATH
 export PATH=$PATH:$GOPATH/bin  
 
 ######Install python and other tools #
-yum install  python, python-devel, python-cpopen, python-paramiko hg
+yum install  python, python-devel, python-cpopen, python-paramiko hg 
+
 ######Install salt master #
 Install salt master:  
-sudo yum install salt-master  
+sudo yum install salt-master 
+ 
 Enable and start the salt-master:  
-systemctrl enable salt-master  
-systemctrl start salt-master
+systemctl enable salt-master  
+systemctl start salt-master
+
 ######Install influxdb #
-install,create user, create database, grant privilages
+Install InfluxDB:  
+wget http://influxdb.s3.amazonaws.com/influxdb-0.9.4.2-1.x86_64.rpm   
+yum localinstall influxdb-0.9.4.2-1.x86_64.rpm 
+
+Enable and start InfluxDB:  
+systemctl enable influxdb  
+systemctl start influxdb  
+
+Create Database:  
+CREATE DATABASE collectd  
+
+Create InfluxDB User:  
+CREATE USER admin WITH PASSWORD 'admin'
+
+Grant the privileges:  
+GRANT ALL
+    ON collectd
+    TO admin
+
+For more details check out the below link:  
 https://influxdb.com/docs/v0.9/introduction/installation.html
 
 ######Install influxdb #
