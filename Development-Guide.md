@@ -127,9 +127,9 @@ make
 
 Once the build is done the executable will placed in $GOPATH/bin
 
-######Configuration Files and  Misc items#
-Copy the salt template files: 
-cd $GOPATH/src/github.com/skyrings/skyring
+######Configuration Files and  Misc items #
+Copy the salt template files:   
+cd $GOPATH/src/github.com/skyrings/skyring  
 cp -f salt/* /srv/salt/
 
 Create the configuration directory and copy the config files:  
