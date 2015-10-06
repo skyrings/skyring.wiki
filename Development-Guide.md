@@ -30,9 +30,14 @@ export GOROOT=/usr/lib/golang
 PATH - For convenience, add the workspace's bin subdirectory to your PATH  
 export PATH=$PATH:$GOPATH/bin  
 
+######Install python and other tools #
+yum install  python, python-devel, python-cpopen, python-paramiko hg
 ######Install salt master #
-
-
+Install salt master:  
+sudo yum install salt-master  
+Enable and start the salt-master:  
+systemctrl enable salt-master  
+systemctrl start salt-master
 ######Install influxdb #
 install,create user, create database, grant privilages
 https://influxdb.com/docs/v0.9/introduction/installation.html
