@@ -22,6 +22,7 @@ yum install golang
 GOPATH - set the GOPATH to the root of the GO source code directory. For more information checkout the below links:
 
 https://github.com/golang/go/wiki/GOPATH
+
 https://golang.org/doc/code.html#GOPATH
 
 GOROOT
