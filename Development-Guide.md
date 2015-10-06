@@ -98,7 +98,7 @@ SkyRing development happens in gerrithub.io. No patches will accepted directly t
 
 Create the directories to download the source code:  
 
-mkdir -p $GOPATH/src/github.com/skyrings
+mkdir -p $GOPATH/src/github.com/skyrings  
 cd $GOPATH/src/github.com/skyrings
 
 Type the below command to download the source and make sure that you replaced the username with your usernme:  
