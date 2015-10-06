@@ -135,7 +135,7 @@ Create the configuration directory and copy the config files:
 cd $GOPATH/src/github.com/skyrings/skyring/conf/sample/  
 mkdir -p /etc/skyring   
 mkdir -p /etc/skyring/providers.d   
-cp authentication.conf.sample /etc/skyring/authentication.conf   
+cp skyring.conf.sample /etc/skyring/skyring.conf   
 cp authentication.conf.sample /etc/skyring/authentication.conf   
 cp providers.d/ceph.conf.sample /etc/skyring/providers.d/ceph.conf    
 cp providers.d/gluster.conf.sample /etc/skyring/providers.d/gluster.conf   
