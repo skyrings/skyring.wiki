@@ -152,16 +152,16 @@ chmod 777 /var/log/skyring
 ######Configuring the server #
 Update the value of field config.host in /etc/skyring/skyring.conf as below -
 
-{
-    "config": {
-        "host":"<IP of the node>",
-        "httpPort":8080,
-        "supportedVersions":[1]
-    },
-    .
-    .
-    .
-}
+{ <br>
+    "config": { <br>
+        "host":"&lt;IP of the node&gt;", <br>
+        "httpPort":8080, <br>
+        "supportedVersions":[1] <br>
+    }, <br>
+    . <br>
+    . <br>
+    . <br>
+} <br>
 
 ######Starting the server #
 To start the server:  
