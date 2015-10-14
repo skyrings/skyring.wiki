@@ -149,6 +149,20 @@ Create logging directory:
 mkdir -p /var/log/skyring   
 chmod 777 /var/log/skyring  
 
+######Configuring the server #
+Update the value of field config.host in /etc/skyring/skyring.conf as below -
+
+{
+    "config": {
+        "host":"<IP of the node>",
+        "httpPort":8080,
+        "supportedVersions":[1]
+    },
+    .
+    .
+    .
+}
+
 ######Starting the server #
 To start the server:  
 PYTHONPATH=~/.local/lib/python2.7/site-packages skyring
