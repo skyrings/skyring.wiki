@@ -163,6 +163,18 @@ Update the value of field config.host in /etc/skyring/skyring.conf as below -
 }
 </pre>
 
+######Configuring the salt reactor(s) #
+Add the below entry at the last in /etc/salt/master
+
+<pre>
+reactor:
+    - 'salt/minion/*/start':
+        - /srv/salt/push_event.sls
+</pre>
+
+Re-start the salt-master after the changes using command
+<I>systemctl restart salt-master</I>
+
 ######Starting the server #
 To start the server:  
 PYTHONPATH=~/.local/lib/python2.7/site-packages skyring
