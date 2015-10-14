@@ -172,8 +172,8 @@ reactor:
         - /srv/salt/push_event.sls
 </pre>
 
-Re-start the salt-master after the changes using command
-<I>systemctl restart salt-master</I>
+Re-start the salt-master after the changes using command -
+<P><I>systemctl restart salt-master</I></P>
 
 ######Starting the server #
 To start the server:  
