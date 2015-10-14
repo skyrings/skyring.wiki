@@ -152,6 +152,7 @@ chmod 777 /var/log/skyring
 ######Configuring the server #
 Update the value of field config.host in /etc/skyring/skyring.conf as below -
 
+<pre>
 { <br>
     "config": { <br>
         "host":"&lt;IP of the node&gt;", <br>
@@ -162,6 +163,7 @@ Update the value of field config.host in /etc/skyring/skyring.conf as below -
     . <br>
     . <br>
 } <br>
+</pre>
 
 ######Starting the server #
 To start the server:  
