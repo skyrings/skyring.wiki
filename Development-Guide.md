@@ -2,13 +2,13 @@
 
 #####PREREQUISITES#
 
-- Fedora 22 or equivalent RHEL version
+- Fedora 22+ (or latest RHEL)
 - golang
 - MongoDB
-- InfluxDB
+- OpenLDAP
 - Saltstack
-- hg
-- python, python-devel, python-cpopen, python-paramiko
+- git, hg
+- python, python-devel, python-cpopen
 
 #####Setup #
 
@@ -20,116 +20,48 @@ systemctl disable firewalld
 reboot
 ```
 
-######Install Golang #
+This is required, since the open ports required to run the necessary services are not yet finalized and documented. Once it's done, this section will change to debrief & list necessary open ports per services.
 
-Install the latest version of golang:
+######Install Dependencies #
+
+This script should resolve all the required dependencies to set up the environment. Please report if something is missing:
 
 ```
-yum install golang
+dnf install python python-devel python-cpopen golang git hg salt-master openldap-devel mongodb mongodb-server
 ```
 
 ######Set the environment variables #
 
-`GOPATH` - The `GOPATH` environment variable specifies the location of your workspace. Set the GOPATH to the root of the GO source code directory. For more information checkout the below links:
+`GOPATH` The `GOPATH` environment variable specifies the location of your workspace. Set the GOPATH to the root of the GO source code directory. For more information checkout the below links:
   
  * https://github.com/golang/go/wiki/GOPATH  
  * https://golang.org/doc/code.html#GOPATH  
  * http://www.g33knotes.org/2014/07/60-second-count-down-to-go.html
 
 ```
-export GOPATH=$HOME/work  
+export GOPATH=$HOME/<workspace directory name>  
 ```
 
-`GOROOT` - Set the `GOROOT` where the go binary distribution is installed. It is usually at /usr/lib/golang with the current version of go. But if you are installing the Go tools to a different location(using a tarball), you must set the GOROOT environment variable systemctlto point to the directory in which it was installed.
-
+`GOROOT`  You need to set this **only if** you've custom installed Go tools/binaries to a different location (default is `/usr/lib/golang` and the environment is preset when installed with package manager).
 ```
 export GOROOT=/usr/lib/golang  
 ```
 
-`PATH` - For convenience, add the workspace's bin subdirectory to your PATH
+`PATH` For convenience, add the workspace's bin subdirectory to your PATH
 
-``` 
+```
 export PATH=$PATH:$GOPATH/bin  
 ```
 
-######Install python and other tools #
-
-```
-yum install  python python-devel python-cpopen python-paramiko hg 
-```
-
-######Install salt master #
-
-Install salt master:  
-
-```
-sudo yum install salt-master 
-``` 
-
-Enable and start the salt-master:
+######Start salt master #
 
 ```  
 systemctl enable salt-master  
 systemctl start salt-master
 ```
 
-######Install and configure InfluxDB #
+######Configure MongoDB #
 
-Install InfluxDB:  
-
-```
-wget http://influxdb.s3.amazonaws.com/influxdb-0.9.4.2-1.x86_64.rpm   
-yum install influxdb-0.9.4.2-1.x86_64.rpm 
-```
-
-Enable and start InfluxDB:
-
-```  
-systemctl enable influxdb  
-systemctl start influxdb  
-```
-
-Connect to InfluxDB:
-  
-For convenience, add the InfluxDB installation directory to your PATH  
-
-```
-export PATH=$PATH:/opt/influxdb  
-```
-
-Now connect to InfluxDB using the influx command line interface  
-influx
-
-Execute the below commands on the 'influx' shell:  
-Create Database:
-
-```  
-CREATE DATABASE collectd  
-```
-
-Create InfluxDB User:  
-
-```
-CREATE USER admin WITH PASSWORD 'admin'
-```
-Grant the privileges:  
-
-```
-GRANT ALL
-    ON collectdInfluxDB
-    TO admin
-```
-
-For more details check out the below link:  
-https://influxdb.com/docs/v0.9/introduction/installation.html
-
-######Install and configure MongoDB #
-
-Install MongoDB:    
-
-```
-yum install mongodb mongodb-server  
-```
 Enable and start MongoDB:  
 
 ```
@@ -137,53 +69,43 @@ systemctl enable mongod
 systemctl start mongod  
 ```
 
-Connect to MongoDB:  
-Connect to MongoDB using the mongo command line interface   
+Connect to MongoDB:
+
+```
 mongo
+```
 
 Execute the below commands on the 'mongo' shell:  
 
-Create Database:  
-use skyring  
-systemctl
+```js
+// Create DB
+use skyring
 
-Create MongoDB User:  
-
+// Create User:  
+db.createUser({
+  "user" : "admin",
+  "pwd": "admin",
+  "roles" : [ "readWrite", "dbAdmin", "userAdmin" ]
+})
 ```
-db.createUser( { "user" : "admin",
-                 "pwd": "admin",
-                 "roles" : ["readWrite", "dbAdmin", "userAdmin"] })
-```
 
-######Download the source #
-
-SkyRing development happens in gerrithub.io. No patches will accepted directly through github. You need to have have an account with  gerrithub.io to login and download the sources. 
-
-Create the directories to download the source code:  
+######Get the source #
+Create the directory to download the source code:  
 
 ```
 mkdir -p $GOPATH/src/github.com/skyrings  
 cd $GOPATH/src/github.com/skyrings
 ```
+#######Download from GerritHub #
+You need to have a GerritHub account. Use either of the following commands after replacing the username with your username:
 
-Type the below command to download the source and make sure that you replaced the username with your usernme:  
+Over SSH:  `git clone ssh://username@review.gerrithub.io:29418/skyrings/skyring`
+Over HTTP: `git clone https://username@review.gerrithub.io/a/skyrings/skyring`
+Anonymous: `git clone https://review.gerrithub.io/skyrings/skyring`
 
-SSH:
+N.B: With anonymous cloning, you will not be able to submit patches or push changes.
 
-```  
-git clone ssh://username@review.gerrithub.io:29418/skyrings/skyring
-```
-
-HTTP:
-
-```  
-git clone https://username@review.gerrithub.io/a/skyrings/skyring
-```
-
-Anonymous HTTP(gerrithub account not required. For trial only. Will not be able to push patches): 
-git clone https://review.gerrithub.io/skyrings/skyring
-
-Alternatively for testing purposes, you can download sources using 'go get' command. 
+Alternatively for testing purposes, you can download sources using 'go get' command:
 
 ```
 go get github.com/skyrings/skyring
