@@ -99,9 +99,9 @@ cd $GOPATH/src/github.com/skyrings
 #######Download from GerritHub #
 You need to have a GerritHub account. Use either of the following commands after replacing the username with your username:
 
-Over SSH:  `git clone ssh://username@review.gerrithub.io:29418/skyrings/skyring`
-Over HTTP: `git clone https://username@review.gerrithub.io/a/skyrings/skyring`
-Anonymous: `git clone https://review.gerrithub.io/skyrings/skyring`
+- Over SSH:  `git clone ssh://username@review.gerrithub.io:29418/skyrings/skyring`
+- Over HTTP: `git clone https://username@review.gerrithub.io/a/skyrings/skyring`
+- Anonymous: `git clone https://review.gerrithub.io/skyrings/skyring`
 
 N.B: With anonymous cloning, you will not be able to submit patches or push changes.
 
