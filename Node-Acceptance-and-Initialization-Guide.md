@@ -64,3 +64,7 @@ REST API  for re-initializing nodes is :
 	POST – http://server-ip/api/v1/nodes/{hostname}/actions
 	BODY - {“action” : “reinitialize”}
 ```
+#####Steps Involved In Initialization Process :#
+1. When re-initialization request is given, RHSC – Server  will try to ping the corresponding node, if the ping is successful then go further step otherwise the node is moves to failed state.
+2. Execute salt-commands successfully and store all details about the nodes in db successfully.
+3. Move node state from initializing to active.
