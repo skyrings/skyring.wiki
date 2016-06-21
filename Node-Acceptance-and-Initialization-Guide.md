@@ -14,4 +14,9 @@ REST API  for displaying un-managed node is :
 
 #####ACCEPTING NODE :#
 For accepting node hostname and fingerprint  of the node is required.
-
+```
+REST API  for accept node is :
+		POST – http://server-ip/api/v1/unmanaged_nodes/{hostname}/accept
+		BODY - { "hostname": "dhcpXX-YYY.lab.eng.blr.redhat.com",
+			    “fingerprint” : “nodes-finger-print” }		
+```
