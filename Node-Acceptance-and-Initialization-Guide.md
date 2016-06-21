@@ -56,3 +56,8 @@ After the node is accepted successfully, salt-minion will send a signal to serve
  * Solution : Clear salt-minion id then try using re-initialization option.  
 4. **Rhsc-Server Restart :** During initialization restarting the RHSC-server will interrupt the initialization process.
  * Solution : Re-initialization is started automatically when RHSC-Server comes up.       
+
+####Re-Initializing Node :#
+Once the node is marked as failed then it needs user’s intervention to fix it..
+
+Because the node sends signal to initialize only once. With the help of re-initialization option we can trigger the initialization process manually any number of times when the node is in failed state.
