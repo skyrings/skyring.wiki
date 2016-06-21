@@ -20,3 +20,7 @@ REST API  for accept node is :
 		BODY - { "hostname": "dhcpXX-YYY.lab.eng.blr.redhat.com",
 			     "fingerprint" : "nodes-finger-print" }		
 ```
+When accept request is sent, The RHSC – Server will receive the request and invoke the corresponding function, The function will create asynchronous task for accepting the node. Because of asynchronous task that accepting nodes process happens in parallel. Accepting node happens locally (in server), it does not involve any interaction with the minions(nodes).
+(Note : Acceptance is possible even when the node (also called minion) is in down state)
+If the node is accepted then it is moved from unknown state to initializing state.
+
