@@ -10,3 +10,4 @@ When salt-master receives the salt-minion intimation then it will notify the RHS
 REST API  for displaying un-managed node is :
 		GET – http://server-ip/api/v1/unmanaged_nodes
 ```
+(In RHSC2 unaccepted nodes are also called as un-managed nodes / discovered nodes)
