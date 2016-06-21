@@ -38,7 +38,7 @@ After the node is accepted successfully, salt-minion will send a signal to serve
 	
 ( Note : Minion will send that particular signal only once. Sometimes salt-minion can't send the signal because of some network issue  or change of minion-id or minion is down, Because of this reason after acceptance initialization may not happen) 
 	
-Steps Involved In Initialization Process :
+#####Steps Involved In Initialization Process :#
 
 1. The RHSC – server will try to ping the corresponding node, if the ping is successful then go further otherwise the node is moves to failed state.
 2. Execute salt-commands successfully and store all details about the nodes in db successfully.
