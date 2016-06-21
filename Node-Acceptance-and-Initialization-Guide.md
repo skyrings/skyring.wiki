@@ -36,4 +36,11 @@ After the node is moved to initializing state, every 30 seconds once RHSC-Server
 ####Initializing Node :#
 After the node is accepted successfully, salt-minion will send a signal to server saying it is ready. This signal will trigger the initialization process.
 	
-( Note : Minion will send that particular signal only once. Sometimes salt-minion can't send the signal because of some network issue  or change of minion-id or minion is down, Because of this reason after acceptance initialization may not happen) 	
+( Note : Minion will send that particular signal only once. Sometimes salt-minion can't send the signal because of some network issue  or change of minion-id or minion is down, Because of this reason after acceptance initialization may not happen) 
+	
+Steps Involved In Initialization Process :
+1. The RHSC – server will try to ping the corresponding node, if the ping is successful then go further otherwise the node is moves to failed state.
+2. Execute salt-commands successfully and store all details about the nodes in db successfully.
+3. Monitoring related configurations are made on the node.
+4. Storaged and skynet service are started.
+5. Move node state from Initializing to Active.
