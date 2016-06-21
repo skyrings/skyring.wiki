@@ -25,4 +25,7 @@ When accept request is sent, The RHSC – Server will receive the request and in
 (Note : Acceptance is possible even when the node (also called minion) is in down state)
 
 If the node is accepted then it is moved from unknown state to initializing state.
-
+```
+	REST API  for displaying accepted nodes is :
+		GET – http://server-ip/api/v1/nodes
+```
