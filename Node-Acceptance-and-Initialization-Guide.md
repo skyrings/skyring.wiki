@@ -53,6 +53,6 @@ After the node is accepted successfully, salt-minion will send a signal to serve
 2. **Salt-minion Down :** If the salt-minion is down then the RHSC - Server cannot communicate, it will lead to failed initialization process.
  * **Solution :** Bring the salt-minion to up state using command service salt-minion start before node goes to failed state then  initialization will be done automatically. Otherwise use re-initialization option to trigger initialization process manually.  
 3. **Minion-id Changing :** Sometimes minion-id may change because of rebooting nodes. 
-* **Solution :** Clear salt-minion id then try using re-initialization option.  
+ * **Solution :** Clear salt-minion id then try using re-initialization option.  
 4. **Rhsc-Server Restart :** During initialization restarting the RHSC-server will interrupt the initialization process.
-* **Solution :** Re-initialization is started automatically when RHSC-Server comes up.       
+ * **Solution :** Re-initialization is started automatically when RHSC-Server comes up.       
