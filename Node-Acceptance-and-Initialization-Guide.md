@@ -6,3 +6,7 @@ The prerequisite for accepting/initializing node is salt-minion(node) has to be 
 curl http://<server hostname>:8181/setup/ | bash
 ```
 When salt-master receives the salt-minion intimation then it will notify the RHSC – Server. When RHSC – Server Receives the intimation it will store the **hostname** and **fingerprint** of the corresponding minion in db and state of the node is marked as unknown. This node is also called as **un-managed** node.
+```
+REST API  for displaying un-managed node is :
+		GET – http://server-ip/api/v1/unmanaged_nodes
+```
