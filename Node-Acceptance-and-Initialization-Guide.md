@@ -12,7 +12,7 @@ REST API  for displaying un-managed node is :
 ```
 (In RHSC2 unaccepted nodes are also called as un-managed nodes / discovered nodes)
 
-#####ACCEPTING NODE :#
+####Accepting Node :#
 For accepting node hostname and fingerprint  of the node is required.
 ```
 REST API  for accept node is :
@@ -33,7 +33,7 @@ RHSC - Server handles the job of accepting node as a task. The status of task is
 
 After the node is moved to initializing state, every 30 seconds once RHSC-Server will monitor whether initialization is done successfully for next 10 minutes. Before 10 minutes If initialization is successful then the node is moved from initializing state to active state or else RHSC – Server will trigger the initialization process once again and check whether node is initialized, if it is yes then move the node from initializing state to active otherwise it moves to failed state.
 
-#####INITIALIZING NODE :#
+####Initializing Node :#
 After the node is accepted successfully, salt-minion will send a signal to server saying it is ready. This signal will trigger the initialization process.
 	
 ( Note : Minion will send that particular signal only once. Sometimes salt-minion can't send the signal because of some network issue  or change of minion-id or minion is down, Because of this reason after acceptance initialization may not happen) 	
