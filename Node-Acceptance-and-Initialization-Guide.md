@@ -1,1 +1,2 @@
-###RED HAT STORAGE CONSOLE 2#
+ This document will provide details about the process of accepting and initializing nodes via Skyring REST API.
+
