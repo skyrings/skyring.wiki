@@ -11,3 +11,7 @@ REST API  for displaying un-managed node is :
 		GET – http://server-ip/api/v1/unmanaged_nodes
 ```
 (In RHSC2 unaccepted nodes are also called as un-managed nodes / discovered nodes)
+
+#####ACCEPTING NODE :#
+For accepting node hostname and fingerprint  of the node is required.
+
