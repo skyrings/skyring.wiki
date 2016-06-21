@@ -1,8 +1,8 @@
  This document will provide details about the process of accepting and initializing nodes via Skyring REST API.
 
 #####STORING UN MANAGED NODE:#
-##The prerequisite for accepting/initializing node is salt-minion(node) has to be pointed to salt-master(RHSC-Server). This can be achieved with the help of ceph installer. Use the following command to achieve this : 
+The prerequisite for accepting/initializing node is salt-minion(node) has to be pointed to salt-master(RHSC-Server). This can be achieved with the help of ceph installer. Use the following command to achieve this : 
 ```
 curl http://<server hostname>:8181/setup/ | bash
 ```
-When salt-master receives the salt-minion intimation then it will notify the RHSC – Server. When RHSC – Server Receives the intimation it will store the hostname and fingerprint of the corresponding minion in db and state of the node is marked as unknown. This node is also called as un-managed node.
+When salt-master receives the salt-minion intimation then it will notify the RHSC – Server. When RHSC – Server Receives the intimation it will store the *hostname* and *fingerprint* of the corresponding minion in db and state of the node is marked as unknown. This node is also called as *un-managed* node.
