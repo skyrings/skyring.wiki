@@ -12,32 +12,32 @@
 ```
       sudo firewall-cmd --zone=public --add-port=10080/tcp
 ```
-Push Data To Graphite Server :
+* Push Data To Graphite Server :
 ```
       sudo firewall-cmd --zone=public –add-port=2003/tcp
 ```
-Ceph Installer :
+* Ceph Installer :
 ```
       sudo firewall-cmd --zone=public –add-port=8181/tcp
 ```
-Redirection :
+* Redirection :
 ```
       sudo firewall-cmd --zone=public --add-port=443/tcp
       sudo firewall-cmd --zone=public –add-port=80/tcp
 ```
 
 ####Configuring Monitor node Ports:#
-Calamari Server :
+* Calamari Server :
 ```
       sudo firewall-cmd --zone=public –add-port=8002/tcp
 ```
-For Ceph :
+* For Ceph :
 ```
       sudo firewall-cmd --zone=public --add-port=6789/tcp 
 ```
 
 ####Configuring Osd node Ports:#
-For Ceph :
+* For Ceph :
 ```
       sudo firewall-cmd --zone=public –add-port=6800-7300/tcp
 ```
