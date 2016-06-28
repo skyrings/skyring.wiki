@@ -1,10 +1,10 @@
 ####Configuring USM-Server Ports:#
-* **Skyring Service :**
+**Skyring Service :**
 ```
       With Https : sudo firewall-cmd --zone=public –add-port=10443/tcp
       Without Https : sudo firewall-cmd --zone=public –add-port=8080/tcp
 ```
-2. **Salt-Master Service :** 
+**Salt-Master Service :** 
 ```
       sudo firewall-cmd --zone=public –add-port=4505-4506/tcp
 ```
