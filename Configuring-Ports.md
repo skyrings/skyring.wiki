@@ -1,1 +1,11 @@
 ####Configuring USM-Server Ports:#
+1 Skyring Service :
+With Https : sudo firewall-cmd --zone=public –add-port=10443/tcp
+Without Https  : sudo firewall-cmd --zone=public –add-port=8080/tcp
+Salt-Master Service : sudo firewall-cmd --zone=public –add-port=4505-4506/tcp
+Graphite-Web Access : sudo firewall-cmd --zone=public --add-port=10080/tcp
+Push Data To Graphite Server  : sudo firewall-cmd --zone=public –add-port=2003/tcp
+Ceph Installer : sudo firewall-cmd --zone=public –add-port=8181/tcp
+Redirection :
+sudo firewall-cmd --zone=public --add-port=443/tcp
+sudo firewall-cmd --zone=public –add-port=80/tcp
