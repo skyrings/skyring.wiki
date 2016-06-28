@@ -16,6 +16,7 @@
 
 ####Configuring Osd node Ports:#
 1. **For Ceph :** sudo firewall-cmd --zone=public –add-port=6800-7300/tcp
+
 (SSH port is needed by all the nodes, By default it is opened in all the RHEL nodes)
 
 
