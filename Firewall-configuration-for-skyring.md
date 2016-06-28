@@ -18,7 +18,7 @@
 ```
 ######Ceph Installer :#
 ```
-      sudo firewall-cmd --zone=public –add-port=8181/tcp
+      sudo firewall-cmd --zone=public –add-service=ceph-installer
 ```
 ######Redirection :#
 ```
