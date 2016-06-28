@@ -1,7 +1,7 @@
 ####Configuring USM-Server Ports:#
 **Skyring Service :**
 ```
-      With Https : sudo firewall-cmd --zone=public –add-port=10443/tcp
+      With Https    : sudo firewall-cmd --zone=public –add-port=10443/tcp
       Without Https : sudo firewall-cmd --zone=public –add-port=8080/tcp
 ```
 **Salt-Master Service :** 
@@ -12,7 +12,10 @@
 ```
       sudo firewall-cmd --zone=public --add-port=10080/tcp
 ```
-4. **Push Data To Graphite Server :** sudo firewall-cmd --zone=public –add-port=2003/tcp
+**Push Data To Graphite Server :** 
+```
+sudo firewall-cmd --zone=public –add-port=2003/tcp
+```
 5. **Ceph Installer :** sudo firewall-cmd --zone=public –add-port=8181/tcp
 6. **Redirection :**
       * sudo firewall-cmd --zone=public --add-port=443/tcp
