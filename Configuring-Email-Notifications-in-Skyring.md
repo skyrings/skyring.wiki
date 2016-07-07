@@ -1,6 +1,6 @@
 Skyring server can be configured to send email notifications to registered users. If configured correctly, skyring will send e-mail notifications about state changes and threshold breaches. For this you will have to first configure the email notifier i.e you will have to register a valid email address with skyring from which skyring will send email notifications.
 
-# Configuring the mail notifier:
+## Configuring the mail notifier:
 
 To configure the skyring mail notifier fill the form provided in Mail Settings page in UI, Email Settings page can be found at Admin section --> Mail Settings.
 
@@ -23,6 +23,8 @@ The details to be entered are as follows:
 
 7. Enter a suitable subject prefix in "Subject Prefix" field. All the emails sent by skyring server will have this subject prefix.
 
+## Testing the Configuratio
+
 Now before saving this configuration you, can verify whether you have got all the details right by using the Test mail notifier, this can be done as follows:
 
 After entering all the details mentioned above, enter an e-mail address in "Test Message Recipient" field and press the Test button. If the details you provided is accurate, a sample e-mail will be received by the above mentioned e-mail address from the registered email.
@@ -31,7 +33,7 @@ If your test is successful, you can go ahead and save the mail notification conf
 
 After you have configured the mail notification, you will have to subscribe the notifications to all interested users of skyring.
 
-# Subscribing to skyring email notification:
+## Subscribing to skyring email notification:
 
 To subscribe email notification for a user use "User" page. Click on "Admin" go to "User" , this will list all the users in skyring, in the 6th column you can see if email notification is enabled for a user or not. If you want to change the current settings, click on the "Actions" drop down and click "Enable/Disable Notification". If you want to change the email address of the user, use "Edit User" in the "Actions" drop down.
 
