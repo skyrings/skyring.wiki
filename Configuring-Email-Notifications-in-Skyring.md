@@ -8,9 +8,7 @@ The details to be entered are as follows:
 
 1. Check the "Email Notifications" check box. This can also be used to disable the overall email notifications from skyring, if needed.
 
-2. Enter the correct smtp server address in "Outgoing MailServer SMTP Address" box. This is the smtp server of the email address that you are going to register. Few examples of smtp server addresses are as follows:
-    gmail  --> smtp.gmail.com
-    yahoo  --> smtp.mail.yahoo.com
+2. Enter the correct smtp server address in "Outgoing MailServer SMTP Address" box. This is the smtp server of the email address that you are going to register. Few examples of smtp server addresses are as follows: gmail  --> smtp.gmail.com, yahoo  --> smtp.mail.yahoo.com .
 
 
 3. Check the correct radio button for the type of encryption. Either SSL or TLS.
