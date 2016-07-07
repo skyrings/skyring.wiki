@@ -23,7 +23,7 @@ The details to be entered are as follows:
 
 7. Enter a suitable subject prefix in "Subject Prefix" field. All the emails sent by skyring server will have this subject prefix.
 
-## Testing the Configuratio
+## Testing the Configuration
 
 Now before saving this configuration you, can verify whether you have got all the details right by using the Test mail notifier, this can be done as follows:
 
