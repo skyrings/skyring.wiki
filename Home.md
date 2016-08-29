@@ -12,12 +12,32 @@ This is the heart of the stack and takes care of all management activities. This
 
 This module provides various helper mechanisms like asynchronous task management, logging of audit data, locking of entities while update actions. This module also provides generic wrappers around specific systems like hardware provisioning, storage provisioning, authentication etc.
 
-* Skyring core - monitoring engine
+* **Skyring core - monitoring engine**
 
 Monitoring engine is responsible for getting time series data fetched and maintained properly for underlying clusters and their components. Skyring uses _Graphite, Carbon_ and _Whipsper_ combination to maintain time series data. The underlying cluster and its components run a daemon _Collectd_ to push the details directly to the graphite DB, and then monitoring module in Skyring takes care of all the required manipulations, calculations etc to make sure this time series data can be presented more meaningfully to end user.
 
-* Skyring core - eventing engine
+Monitoring engine in Skyring maintains various threshold configurations for different physical and logical resources of the underlying cluster and its components. Based on these configurations, in case of usage crossing these limits, different notifications and alerts can be generated in the system to alert administrator.
+
+* **Skyring core - eventing engine**
+
+Eventing engine is responsible for receiving and processing events from underlying cluster and its different components. Skyring uses its salt bus to receive events from storage nodes. The storage nodes uses _D-Bus_ framework for collating and pushing the events to Skyring server. The eventing module in Skyring provides different event handlers which would conceive the events coming to salt bus and accordingly take actions. If integrated with notifications systems, appropriate notifications are generated and delivered.
+
 * Provisioning module
+
+This is generic module which can be configured based on underlying Software Defined Storage system to perform actual hardware and storage provisioning for the cluster. Once storage nodes are accepted in Skyring and ready for provisioning of cluster, this module takes care of below two responsibilities
+** Installation of storage bits of the nodes
+** Provisioning of actual cluster using storage specific mechanism
+
+The provisioning module is invoked once while nodes provisioning for installation of storage bits. Once nodes are ready with all the required bits, the SDS providers again invokes provisioning system for actual cluster formation. For example in case of Ceph, an external provisioning system Ceph-Installer is used which is a REST based framework around ceph-ansible and take care of node provisioning as well as cluster provisioning through its different APIs.
+
 * Authentication module
+
+The authentication module in Skyring is again done as a configurable module and provides two types of authentication mechanisms
+** Basic authentication with users maintained in database
+** Integration with AD or LDAP for user authentication
+
+Skyring by default provides an admin user which is locally authenticated using DB and this user is always available. Using this admin user, other users can be created or imported/synchronized from external AD or LDAP system.
+
 * REST apis
 * SDS providers
+* Alerts and Notifications
