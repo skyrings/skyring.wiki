@@ -12,4 +12,4 @@ The major components of skyring are
 * Provisioning module
 * Authentication module
 * REST apis
-*SDS providers
+* SDS providers
