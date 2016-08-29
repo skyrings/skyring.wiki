@@ -20,7 +20,9 @@ Monitoring engine in Skyring maintains various threshold configurations for diff
 
 * **Skyring core - eventing engine**
 
-Eventing engine is responsible for receiving and processing events from underlying cluster and its different components. Skyring uses its salt bus to receive events from storage nodes. The storage nodes uses _D-Bus_ framework for collating and pushing the events to Skyring server. The eventing module in Skyring provides different event handlers which would conceive the events coming to salt bus and accordingly take actions. If integrated with notifications systems, appropriate notifications are generated and delivered.
+Eventing engine is responsible for receiving and processing events from underlying cluster and its different components. Skyring uses its salt bus to receive events from storage nodes. The storage nodes uses _D-Bus_ framework for collating and pushing the events to Skyring server. There is a python based Skyring agent which runs on storage nodes and sends the events to salt bus on Skyring server.
+
+The eventing module in Skyring provides different event handlers which would conceive the events coming to salt bus and accordingly take actions. If integrated with notifications systems, appropriate notifications are generated and delivered.
 
 * **Provisioning module**
 
