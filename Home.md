@@ -38,7 +38,7 @@ The provisioning module is invoked once while nodes provisioning for installatio
 The authentication module in Skyring is again done as a configurable module and provides two types of authentication mechanisms
 
 1. Basic authentication with users maintained in database
-2.Integration with AD or LDAP for user authentication
+2. Integration with AD or LDAP for user authentication
 
 Skyring by default provides an admin user which is locally authenticated using DB and this user is always available. Using this admin user, other users can be created or imported/synchronized from external AD or LDAP system.
 
