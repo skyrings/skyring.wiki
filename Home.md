@@ -38,7 +38,7 @@ The authentication module in Skyring is again done as a configurable module and 
 
 Skyring by default provides an admin user which is locally authenticated using DB and this user is always available. Using this admin user, other users can be created or imported/synchronized from external AD or LDAP system.
 
-* REST apis
+* **REST apis**
 
 Skyring provides extensive set of REST apis for different actions like
 ** User management
@@ -51,5 +51,10 @@ Skyring provides extensive set of REST apis for different actions like
 
 and many more. Check https://github.com/skyrings/skyring/blob/master/apps/skyring/routes.go for full list of supported REST apis from Skyring.
 
-* SDS providers
-* Alerts and Notifications
+* **SDS providers**
+
+SDS providers are actual backend modules which perform the various actions on underlying storage systems and clusters. Skyring provides a highly customizable and configurable model for SDS providers. Skyring exposes a set of specifications, which lists the supported methods to be implemented by a SDS provider and these providers are loaded as RPC processes and utilized from Skyring for performing any SDS specific work on cluster.
+
+Its flexible enough and lets the SDS providers to decide the way they want to talk to storage systems. It could REST based communication, a salt based communication, SSH based communication or a plain HTTP/HTTPS communication. Its solely left to the SDS provoder to decide how they talk to underlying storage system. As long as they fulfill the contract exposed by Skyring and deployable as RPC process with Skyring, it works fine seamlessly.
+
+* **Alerts and Notifications**
