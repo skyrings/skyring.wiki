@@ -14,7 +14,7 @@ This module provides various helper mechanisms like asynchronous task management
 
 * **Skyring core - monitoring engine**
 
-Monitoring engine is responsible for getting time series data fetched and maintained properly for underlying clusters and their components. Skyring uses _Graphite, Carbon_ and _Whipsper_ combination to maintain time series data. The underlying cluster and its components run a daemon _Collectd_ to push the details directly to the graphite DB, and then monitoring module in Skyring takes care of all the required manipulations, calculations etc to make sure this time series data can be presented more meaningfully to end user.
+Monitoring engine is responsible for getting time series data fetched and maintained properly for underlying clusters and their components. Skyring uses _Graphite, Carbon_ and _Whipsper_ combination to maintain time series data. The nodes managed by skyring, run a daemon _Collectd_ to push the details directly to the graphite DB, and then monitoring module in Skyring takes care of all the required manipulations, calculations etc to make sure this time series data can be presented more meaningfully to end user.
 
 Monitoring engine in Skyring maintains various threshold configurations for different physical and logical resources of the underlying cluster and its components. Based on these configurations, in case of usage crossing these limits, different notifications and alerts can be generated in the system to alert administrator.
 
