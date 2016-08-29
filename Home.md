@@ -27,29 +27,32 @@ The eventing module in Skyring provides different event handlers which would con
 * **Provisioning module**
 
 This is generic module which can be configured based on underlying Software Defined Storage system to perform actual hardware and storage provisioning for the cluster. Once storage nodes are accepted in Skyring and ready for provisioning of cluster, this module takes care of below two responsibilities
-** Installation of storage bits of the nodes
-** Provisioning of actual cluster using storage specific mechanism
+
+1. Installation of storage bits of the nodes
+2. Provisioning of actual cluster using storage specific mechanism
 
 The provisioning module is invoked once while nodes provisioning for installation of storage bits. Once nodes are ready with all the required bits, the SDS providers again invokes provisioning system for actual cluster formation. For example in case of Ceph, an external provisioning system Ceph-Installer is used which is a REST based framework around ceph-ansible and take care of node provisioning as well as cluster provisioning through its different APIs.
 
 * **Authentication module**
 
 The authentication module in Skyring is again done as a configurable module and provides two types of authentication mechanisms
-** Basic authentication with users maintained in database
-** Integration with AD or LDAP for user authentication
+
+1. Basic authentication with users maintained in database
+2.Integration with AD or LDAP for user authentication
 
 Skyring by default provides an admin user which is locally authenticated using DB and this user is always available. Using this admin user, other users can be created or imported/synchronized from external AD or LDAP system.
 
 * **REST apis**
 
 Skyring provides extensive set of REST apis for different actions like
-** User management
-** Cluster management
-** Storage nodes management
-** Tasks management
-** Events management
-** Monitoring data access
-** Various configurations management
+
+1. User management
+2. Cluster management
+3. Storage nodes management
+4. Tasks management
+5. Events management
+6. Monitoring data access
+7. Various configurations management
 
 and many more. Check https://github.com/skyrings/skyring/blob/master/apps/skyring/routes.go for full list of supported REST apis from Skyring.
 
