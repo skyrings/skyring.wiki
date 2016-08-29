@@ -58,3 +58,7 @@ SDS providers are actual backend modules which perform the various actions on un
 Its flexible enough and lets the SDS providers to decide the way they want to talk to storage systems. It could REST based communication, a salt based communication, SSH based communication or a plain HTTP/HTTPS communication. Its solely left to the SDS provoder to decide how they talk to underlying storage system. As long as they fulfill the contract exposed by Skyring and deployable as RPC process with Skyring, it works fine seamlessly.
 
 * **Alerts and Notifications**
+
+Skyring provides a flexible mechanism to setup mail notifications of various events happening in the system. Mail notifier details can be configured in the system and in case event handlers are written such way the notifications should be sent, it would take care and send the mails accordingly.
+
+To enable mail notifications, first e-mail notifications should be enabled for admin user and the configure the mail server details and user-ids in the system.
