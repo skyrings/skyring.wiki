@@ -22,7 +22,7 @@ Monitoring engine in Skyring maintains various threshold configurations for diff
 
 Eventing engine is responsible for receiving and processing events from underlying cluster and its different components. Skyring uses its salt bus to receive events from storage nodes. The storage nodes uses _D-Bus_ framework for collating and pushing the events to Skyring server. The eventing module in Skyring provides different event handlers which would conceive the events coming to salt bus and accordingly take actions. If integrated with notifications systems, appropriate notifications are generated and delivered.
 
-* Provisioning module
+* **Provisioning module**
 
 This is generic module which can be configured based on underlying Software Defined Storage system to perform actual hardware and storage provisioning for the cluster. Once storage nodes are accepted in Skyring and ready for provisioning of cluster, this module takes care of below two responsibilities
 ** Installation of storage bits of the nodes
@@ -30,7 +30,7 @@ This is generic module which can be configured based on underlying Software Defi
 
 The provisioning module is invoked once while nodes provisioning for installation of storage bits. Once nodes are ready with all the required bits, the SDS providers again invokes provisioning system for actual cluster formation. For example in case of Ceph, an external provisioning system Ceph-Installer is used which is a REST based framework around ceph-ansible and take care of node provisioning as well as cluster provisioning through its different APIs.
 
-* Authentication module
+* **Authentication module**
 
 The authentication module in Skyring is again done as a configurable module and provides two types of authentication mechanisms
 ** Basic authentication with users maintained in database
@@ -39,5 +39,17 @@ The authentication module in Skyring is again done as a configurable module and 
 Skyring by default provides an admin user which is locally authenticated using DB and this user is always available. Using this admin user, other users can be created or imported/synchronized from external AD or LDAP system.
 
 * REST apis
+
+Skyring provides extensive set of REST apis for different actions like
+** User management
+** Cluster management
+** Storage nodes management
+** Tasks management
+** Events management
+** Monitoring data access
+** Various configurations management
+
+and many more. Check https://github.com/skyrings/skyring/blob/master/apps/skyring/routes.go for full list of supported REST apis from Skyring.
+
 * SDS providers
 * Alerts and Notifications
