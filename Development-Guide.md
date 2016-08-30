@@ -173,12 +173,32 @@ Update the value of field config.host in `/etc/skyring/skyring.conf` as below -
 
 ######Configuring the salt reactor(s) #
 
-Add the below entry at the last in /etc/salt/master
+Create a file /etc/salt/master.d/skyring.conf with below content
 
 ```
 reactor:
-    - 'salt/minion/*/start':
-        - /srv/salt/push_event.sls
+
+  - 'salt/minion/*/start':
+       - /srv/salt/push_event.sls
+
+  - 'skyring/*':
+       - /srv/salt/push_event.sls
+
+  - 'calamari/*':
+       - /srv/salt/push_event.sls
+
+  - 'salt/presence/change':
+       - /srv/salt/push_event.sls
+
+  - 'salt/auth':
+       - /srv/salt/push_event.sls
+
+  - 'salt/job/*':
+       - /srv/salt/push_event.sls
+
+presence_events: True
+
+keep_jobs: 1
 ```
 
 Re-start the salt-master after the changes using command -
